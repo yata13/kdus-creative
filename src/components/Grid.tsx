@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { categoryInfo } from '../categories';
 import type { Cell } from '../lib/layout';
-import { useReveal } from '../lib/motion';
+import { useOnScreen, useReveal } from '../lib/motion';
 import type { GridItem } from '../types';
 import { PlayIcon } from './Icons';
 
@@ -30,11 +30,14 @@ function Tile({ cell, index, onOpen }: { cell: Cell<GridItem>; index: number; on
   useEffect(() => {
     if (img.current?.complete) setLoaded(true); // it was already in the cache
   }, []);
+  // The picture moves slowly, but only while it is on the screen (kind to cheap phones).
+  const { ref: box, seen } = useOnScreen<HTMLButtonElement>();
 
   return (
     <button
+      ref={box}
       type="button"
-      className={['tile', loaded && 'tile--loaded', !item.thumb && 'tile--blank'].filter(Boolean).join(' ')}
+      className={['tile', loaded && 'tile--loaded', seen && 'tile--live', !item.thumb && 'tile--blank'].filter(Boolean).join(' ')}
       data-index={index}
       onClick={(e) => onOpen(index, e.currentTarget)}
       aria-label={`Open ${item.alt}`}

@@ -7,6 +7,28 @@ export const reducedMotion = () =>
 /** Can the picture fly from the tile to full screen? (View Transitions: Chrome, Edge, Safari 18+.) */
 export const canMorph = () => typeof document.startViewTransition === 'function' && !reducedMotion();
 
+// While the opening animation covers the page, the first tiles wait.
+let introUntil = 0;
+export const startIntro = () => {
+  introUntil = performance.now() + 850;
+};
+
+/** Is this element on the screen right now? Used to move only the pictures people can see. */
+export function useOnScreen<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion() || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([entry]) => setSeen(Boolean(entry?.isIntersecting)));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return { ref, seen };
+}
+
 /**
  * Fade-and-rise when an element scrolls into view.
  * `index` makes neighbours come in one after the other.
@@ -24,7 +46,8 @@ export function useReveal<T extends HTMLElement>(index = 0) {
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         const onFirstScreen = entry.boundingClientRect.top < window.innerHeight;
-        setDelay(onFirstScreen ? Math.min(index, 8) * 55 : (index % 2) * 60);
+        const waitForIntro = Math.max(0, introUntil - performance.now());
+        setDelay(onFirstScreen ? waitForIntro + Math.min(index, 8) * 80 : (index % 2) * 120);
         setOn(true);
         io.disconnect();
       },

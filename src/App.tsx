@@ -7,6 +7,8 @@ import { canMorph, useReveal } from './lib/motion';
 import { Filters, type Filter } from './components/Filters';
 import { Grid } from './components/Grid';
 import { Header } from './components/Header';
+import { Intro } from './components/Intro';
+import { Ticker } from './components/Ticker';
 import { Showreel } from './components/Showreel';
 import { StickyBar } from './components/StickyBar';
 import { Viewer } from './components/Viewer';
@@ -95,6 +97,7 @@ export default function App() {
 
   return (
     <>
+      <Intro />
       <div className="page" inert={open !== null}>
         {import.meta.env.DEV && todoList.length > 0 && (
           <p className="devnote">
@@ -103,6 +106,7 @@ export default function App() {
         )}
 
         <Header />
+        <Ticker />
         {showreel && <Showreel item={showreel} />}
 
         <Filters value={filter} onChange={setFilter} />

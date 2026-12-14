@@ -629,22 +629,120 @@ a {
   to { opacity: 1; transform: none; }
 }
 
-/* Header: the logo pops, the rest rises one by one */
-.header > * {
-  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Opening: like a camera. Viewfinder on the logo, then the screen splits open. */
+@keyframes intro-view {
+  0% { opacity: 0; transform: scale(1.35); }
+  30%, 52% { opacity: 1; transform: none; }
+  64%, 100% { opacity: 0; transform: scale(0.94); }
 }
-.header > :nth-child(1) { animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.header > :nth-child(2) { animation-delay: 0.08s; }
-.header > :nth-child(3) { animation-delay: 0.16s; }
-.header > :nth-child(4) { animation-delay: 0.22s; }
+@keyframes shutter-up { to { transform: translateY(-101%); } }
+@keyframes shutter-down { to { transform: translateY(101%); } }
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  color: #ffffff;
+  pointer-events: none;
+}
+.intro__half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #0a0a0a;
+}
+.intro__half--top {
+  top: 0;
+  animation: shutter-up 0.55s cubic-bezier(0.76, 0, 0.24, 1) 0.75s forwards;
+}
+.intro__half--bottom {
+  bottom: 0;
+  animation: shutter-down 0.55s cubic-bezier(0.76, 0, 0.24, 1) 0.75s forwards;
+}
+.intro__view {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220px;
+  height: 170px;
+  margin: -85px 0 0 -110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  animation: intro-view 1.25s ease both;
+}
+.intro__rec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+/* Header: starts as the screen opens. The logo pops, the rest rises one by one */
+.page {
+  --start: 0.85s;
+  overflow-x: clip; /* tiles turn a little while they come in */
+}
+.header > * {
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--start) both;
+}
+.header > :nth-child(1) { animation: pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--start) both; }
+.header > :nth-child(2) { animation-delay: calc(var(--start) + 0.1s); }
+.header > :nth-child(3) { animation-delay: calc(var(--start) + 0.2s); }
+.header > :nth-child(4) { animation-delay: calc(var(--start) + 0.28s); }
 .header > .actions { animation: none; }
 .action {
-  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
-.action:nth-child(1) { animation-delay: 0.3s; }
-.action:nth-child(2) { animation-delay: 0.37s; }
-.action:nth-child(3) { animation-delay: 0.44s; }
-.action:nth-child(4) { animation-delay: 0.51s; }
+.action:nth-child(1) { animation-delay: calc(var(--start) + 0.36s); }
+.action:nth-child(2) { animation-delay: calc(var(--start) + 0.45s); }
+.action:nth-child(3) { animation-delay: calc(var(--start) + 0.54s); }
+.action:nth-child(4) { animation-delay: calc(var(--start) + 0.63s); }
+
+/* The moving band of words */
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker {
+  max-width: 600px;
+  margin: 18px auto 0;
+  padding: 0 16px;
+}
+.ticker__box {
+  overflow: hidden;
+  border-radius: 999px;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 24s linear infinite;
+}
+.ticker__box:active .ticker__track {
+  animation-play-state: paused;
+}
+.ticker__row {
+  display: flex;
+}
+.ticker__word {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker__word::after {
+  content: '✦';
+  margin: 0 18px;
+  font-size: 10px;
+  opacity: 0.6;
+}
 .action__icon {
   transition: transform 0.18s ease;
 }
@@ -682,12 +780,15 @@ a {
   transform: scale(0.95);
 }
 
-/* Tiles: each one rises in as it comes on screen. The picture fades in when it has loaded. */
+/* Tiles: each one swings up as it comes on screen. The picture fades in when it has loaded. */
 .cell {
   opacity: 0;
-  transform: translateY(18px) scale(0.96);
-  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(48px) scale(0.85) rotate(var(--turn, -3deg));
+  transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.34, 1.45, 0.64, 1);
   transition-delay: var(--d, 0ms);
+}
+.cell:nth-child(even) {
+  --turn: 3deg;
 }
 .cell--in {
   opacity: 1;
@@ -720,6 +821,38 @@ a {
   }
 }
 
+/* Pictures on screen slowly zoom in and out, so the page feels alive */
+@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.14); } }
+.tile--live.tile--loaded img {
+  animation: breathe 6s ease-in-out 1.2s infinite alternate;
+}
+/* not all at the same speed or toward the same spot */
+.cell:nth-child(3n) .tile img {
+  animation-duration: 8s;
+  transform-origin: 25% 25%;
+}
+.cell:nth-child(3n + 1) .tile img {
+  animation-duration: 7s;
+  transform-origin: 75% 35%;
+}
+/* hold still while the picture flies to full screen and back */
+.tile img[style*='view-transition-name'] {
+  animation: none;
+}
+
+/* The phone on the red button rings now and then */
+@keyframes ring-phone {
+  0%, 68%, 100% { transform: none; }
+  72% { transform: rotate(-20deg); }
+  76% { transform: rotate(18deg); }
+  80% { transform: rotate(-14deg); }
+  84% { transform: rotate(10deg); }
+  88% { transform: rotate(-5deg); }
+}
+.call svg {
+  animation: ring-phone 3.5s ease-in-out 2.5s infinite;
+}
+
 /* Closing words */
 .closing {
   opacity: 0;
@@ -733,7 +866,7 @@ a {
 
 /* Bottom bar slides up. The red button gives 3 soft rings, then stays quiet. */
 .bar {
-  animation: slide-up 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
+  animation: slide-up 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--start, 0s) + 0.5s) both;
 }
 .call {
   transition: transform 0.15s ease, filter 0.2s ease;
