@@ -1,0 +1,887 @@
+/* Kidus Krative - black and white, with a little red.
+   Red (#D7261E) is ONLY for: the logo dot, the REC dot, the small dot on video tiles, and "Call to book". */
+
+:root {
+  --bg: #ffffff;
+  --text: #0a0a0a;
+  --gray: #555555;
+  --footer: #6b6b6b;
+  --circle: #f2f2f2;
+  --line: #e5e5e5;
+  --line-2: #d4d4d4;
+  --red: #d7261e;
+  --font: Inter, 'Noto Sans Ethiopic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.page {
+  /* room for the sticky bar (12 + 52 + 12 + 1 px) */
+  padding-bottom: calc(77px + env(safe-area-inset-bottom));
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  flex: none;
+}
+.dot--sm {
+  width: 7px;
+  height: 7px;
+}
+
+.devnote {
+  margin: 0;
+  padding: 8px 16px;
+  background: #fff3bf;
+  color: #5c4500;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- 1. Header ---------- */
+.header {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 36px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.logo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+.logo__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.name-am {
+  margin: 0;
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.name-en {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.place {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray);
+}
+.tagline {
+  margin: 0;
+  font-size: 17px;
+}
+
+.actions {
+  margin-top: 6px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.action__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--circle);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.action__icon--primary {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+/* ---------- 2. Showreel ---------- */
+.showreel {
+  max-width: 600px;
+  margin: 20px auto 0;
+  padding: 0 16px;
+}
+.showreel__box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+.showreel__btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.showreel__btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -8px;
+}
+.showreel video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+}
+
+.bracket {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid #ffffff;
+}
+.bracket--tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; }
+.bracket--tr { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; }
+.bracket--bl { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; }
+.bracket--br { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.showreel__tag {
+  position: absolute;
+  top: 18px;
+  left: 46px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+.showreel__play {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 3. Filter chips ---------- */
+.filters {
+  max-width: 600px;
+  margin: 20px auto 0;
+  padding: 4px 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.filters::-webkit-scrollbar {
+  display: none;
+}
+.chip {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip[aria-pressed='true'] {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+}
+
+/* ---------- 4. Bento grid ---------- */
+.grid {
+  list-style: none;
+  margin: 12px auto 0;
+  padding: 0 16px;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* one square cell: (page width - 2*16px padding - 5*8px gaps) / 6 */
+  grid-auto-rows: calc((min(100vw, 600px) - 72px) / 6);
+  grid-auto-flow: dense;
+  gap: 8px;
+}
+.cell {
+  min-width: 0;
+  min-height: 0;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--circle);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile:focus-visible {
+  outline-offset: 2px;
+}
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%; /* faces are usually in the top part */
+}
+/* soft shade at the top so the frame number can be read on any photo */
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 30%);
+  pointer-events: none;
+}
+.tile__num,
+.tile__video,
+.tile__cat,
+.tile__play {
+  position: absolute;
+  z-index: 1;
+}
+.tile__num {
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.tile__video {
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.tile__play {
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.tile__cat {
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  max-width: 600px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+  color: var(--gray);
+  text-align: center;
+}
+
+/* ---------- 5. Closing + 6. Footer ---------- */
+.closing {
+  max-width: 560px;
+  margin: 36px auto 0;
+  padding: 0 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.closing__title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', 'Noto Sans Ethiopic', sans-serif;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.closing__am {
+  margin: 0;
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+.closing__list {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.footer {
+  padding: 0 20px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--footer);
+}
+
+/* ---------- 7. Sticky bottom bar ---------- */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bar__in {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  gap: 10px;
+}
+.call {
+  flex: 1;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tg {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Full-screen viewer ---------- */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000000;
+  color: #ffffff;
+  overscroll-behavior: contain;
+}
+.viewer :focus-visible {
+  outline-color: #ffffff;
+}
+.viewer__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+.panel__media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+}
+.panel__play {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.viewer__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) 12px 12px 16px;
+  pointer-events: none;
+}
+.viewer__count {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.viewer__btn,
+.viewer__nav {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+}
+.viewer__btn {
+  display: flex;
+  pointer-events: auto;
+}
+/* arrows only for mouse users; on phones you swipe */
+.viewer__nav {
+  display: none;
+  position: absolute;
+  top: 50%;
+  margin-top: -22px;
+}
+.viewer__nav--prev { left: 12px; }
+.viewer__nav--next { right: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .viewer__nav {
+    display: flex;
+  }
+}
+
+/* =====================================================================
+   Motion. Only opacity and transform move, so it stays smooth on cheap phones.
+   Everything switches off for people who ask their phone for "less motion" (see the end).
+   ===================================================================== */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes focus-in {
+  from { opacity: 0; transform: translate(var(--tx, 0), var(--ty, 0)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rec {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.15; }
+}
+@keyframes ring-white {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); }
+  80%, 100% { box-shadow: 0 0 0 18px rgba(255, 255, 255, 0); }
+}
+@keyframes ring-red {
+  0% { box-shadow: 0 0 0 0 rgba(215, 38, 30, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(215, 38, 30, 0); }
+}
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes picture-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Header: the logo pops, the rest rises one by one */
+.header > * {
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.header > :nth-child(1) { animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.header > :nth-child(2) { animation-delay: 0.08s; }
+.header > :nth-child(3) { animation-delay: 0.16s; }
+.header > :nth-child(4) { animation-delay: 0.22s; }
+.header > .actions { animation: none; }
+.action {
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.action:nth-child(1) { animation-delay: 0.3s; }
+.action:nth-child(2) { animation-delay: 0.37s; }
+.action:nth-child(3) { animation-delay: 0.44s; }
+.action:nth-child(4) { animation-delay: 0.51s; }
+.action__icon {
+  transition: transform 0.18s ease;
+}
+.action:active .action__icon {
+  transform: scale(0.9);
+}
+
+/* Showreel: like a camera. The corners snap in, the REC dot blinks, the play button breathes */
+.bracket {
+  animation: focus-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+.bracket--tl { --tx: -12px; --ty: -12px; }
+.bracket--tr { --tx: 12px; --ty: -12px; }
+.bracket--bl { --tx: -12px; --ty: 12px; }
+.bracket--br { --tx: 12px; --ty: 12px; }
+.showreel__tag .dot {
+  animation: rec 1.4s steps(1, end) infinite;
+}
+.showreel__play {
+  transition: transform 0.2s ease;
+  animation: ring-white 2.2s ease-out 1s 5;
+}
+.showreel__btn:active .showreel__play {
+  transform: scale(0.9);
+}
+.showreel video {
+  animation: fade-in 0.4s ease both;
+}
+
+/* Chips */
+.chip {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.chip:active {
+  transform: scale(0.95);
+}
+
+/* Tiles: each one rises in as it comes on screen. The picture fades in when it has loaded. */
+.cell {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.cell--in {
+  opacity: 1;
+  transform: none;
+}
+.tile {
+  transition: transform 0.18s ease;
+}
+.tile:active {
+  transform: scale(0.97);
+}
+.tile img {
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tile--loaded img {
+  opacity: 1;
+  transform: none;
+}
+.tile__play {
+  transition: transform 0.2s ease;
+}
+@media (hover: hover) {
+  .tile--loaded:hover img {
+    transform: scale(1.05);
+  }
+  .tile:hover .tile__play {
+    transform: scale(1.12);
+  }
+}
+
+/* Closing words */
+.closing {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.closing--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bottom bar slides up. The red button gives 3 soft rings, then stays quiet. */
+.bar {
+  animation: slide-up 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
+}
+.call {
+  transition: transform 0.15s ease, filter 0.2s ease;
+  animation: ring-red 2.2s ease-out 2s 3;
+}
+.tg {
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+.call:active,
+.tg:active {
+  transform: scale(0.96);
+}
+@media (hover: hover) {
+  .call:hover { filter: brightness(1.08); }
+  .tg:hover { background: var(--circle); }
+}
+
+/* Viewer. The picture box has the exact shape of the picture, so it can fly out of the tile. */
+.viewer__stage {
+  touch-action: none; /* we handle the swipes ourselves: left, right and down */
+}
+.panel__media {
+  width: min(100%, calc(100vh * var(--r)));
+  width: min(100%, calc(100dvh * var(--r)));
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: var(--r);
+  object-fit: contain;
+  background: transparent;
+}
+/* TikTok player. Same shape as a picture, so it flies out of the tile the same way. */
+.embed {
+  position: relative;
+  overflow: hidden;
+  background: #000000;
+  /* leave a strip at the top (count + close) and at the bottom ("Open on TikTok") */
+  width: min(100%, calc((100vh - 136px) * var(--r)));
+  width: min(100%, calc((100dvh - 136px) * var(--r)));
+}
+.viewer__link {
+  position: absolute;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease;
+}
+.viewer__link:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+.embed__poster,
+.embed__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.embed__poster {
+  object-fit: cover;
+}
+.embed__frame {
+  background: #000000;
+  animation: fade-in 0.25s ease both;
+}
+.embed__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32px;
+  z-index: 1;
+}
+.embed__edge--l { left: 0; }
+.embed__edge--r { right: 0; }
+
+/* A TikTok with no cover picture: a plain black tile */
+.tile--blank {
+  background: var(--text);
+}
+
+/* Browsers that cannot fly the picture get a soft fade instead */
+.viewer--in {
+  animation: fade-in 0.22s ease-out backwards;
+}
+.viewer--in .panel__media {
+  animation: picture-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.viewer--in .viewer__top {
+  animation: fade-in 0.3s ease 0.12s backwards;
+}
+.viewer__btn,
+.viewer__nav {
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+.viewer__btn:active,
+.viewer__nav:active {
+  transform: scale(0.9);
+}
+
+/* The flight between the tile and full screen (View Transitions) */
+::view-transition-group(hero) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: clip;
+  border-radius: 8px;
+}
+::view-transition-old(hero),
+::view-transition-new(hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+/* "Less motion" in the phone settings: show everything at once, no movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .cell,
+  .closing {
+    opacity: 1;
+    transform: none;
+  }
+  .tile img {
+    opacity: 1;
+    transform: none;
+  }
+}

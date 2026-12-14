@@ -1,0 +1,11 @@
+﻿# Originals (never commit these)
+My Website/
+
+# Tools
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Local tool settings
+.claude/

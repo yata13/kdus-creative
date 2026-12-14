@@ -1,0 +1,59 @@
+{
+  "source": "My Website",
+
+  "photoWidths": [480, 960, 1600],
+  "photoQuality": 75,
+  "videoMaxHeight": 720,
+  "videoCrf": 28,
+  "maxVideoMB": 15,
+  "saveTiktokVideos": true,
+
+  "folderCategories": {
+    "Photo/Wedding": "wedding",
+    "Photo/Teklil": "wedding",
+    "Photo/Mesk": "wedding",
+    "Photo/Shimglina": "shimgilina",
+    "Photo/Christina": "christening",
+    "Video/Wedding": "wedding",
+    "Video/Teklil": "wedding",
+    "Video/Mesk": "wedding",
+    "Video/Christina": "christening",
+    "Video/BirthDay": "events"
+  },
+
+  "logo": "MY LOGO/11.png",
+  "showreel": "Video/Wedding/FUL INTRO.mp4",
+  "ogPhotos": ["Photo/Wedding/1.jpg", "Photo/Teklil/IMG_6767.jpg"],
+
+  "include": [
+    "Photo/Wedding/1.jpg",
+    "Photo/Christina/DSC00014.jpg",
+    { "tiktok": "https://www.tiktok.com/@kiduscreative1/video/7688366581423836434", "category": "shimgilina" },
+    "Photo/Shimglina/IMG_6762.jpg",
+    "Video/Wedding/transiton.mp4",
+    "Photo/Teklil/IMG_6767.jpg",
+    { "tiktok": "https://www.tiktok.com/@kiduscreative1/video/7664659504407104776", "category": "wedding" },
+    "Video/Christina/Timeline 1 (2).mp4",
+    "Photo/Shimglina/IMG_6763.jpg",
+    "Photo/Mesk/DSC09255.jpg",
+    { "tiktok": "https://www.tiktok.com/@kiduscreative1/video/7682112620802968840", "category": "wedding" },
+    "Photo/Wedding/2.jpg",
+    "Photo/Christina/DSC00108.jpg",
+    { "tiktok": "https://www.tiktok.com/@kiduscreative1/video/7712498960681684232", "category": "shimgilina" },
+    "Video/Teklil/create nardos.mp4",
+    "Photo/Wedding/115.jpg",
+    "Photo/Shimglina/IMG_6765.jpg",
+    { "tiktok": "https://www.tiktok.com/@kiduscreative1/video/7695774194499439890", "category": "wedding" },
+    "Photo/Teklil/IMG_6771.jpg",
+    "Photo/Christina/DSC00117.jpg",
+    { "tiktok": "https://www.tiktok.com/@kiduscreative1/video/7691700316995112210", "category": "wedding" },
+    {
+      "src": "Video/BirthDay/Kidus creative dm your event#kiduscreative #birthday #gonder (@nimofi..._7616272398165232917_0-38000.mp4",
+      "id": "events-birthday"
+    },
+    "Photo/Mesk/DSC09231.jpg",
+    "Photo/Wedding/4.jpg",
+    { "tiktok": "https://www.tiktok.com/@kiduscreative1/video/7688246484726336786", "category": "shimgilina" },
+    "Video/Mesk/1 (2).mp4"
+  ]
+}
