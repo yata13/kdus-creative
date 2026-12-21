@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { cover } from '../config';
 import { logo } from '../data';
 import { ContactLink, links } from '../lib/contacts';
 import { InstagramIcon, PhoneIcon, PinIcon, TelegramIcon, TikTokIcon } from './Icons';
@@ -16,13 +17,26 @@ export function Header() {
   const logoH = logo ? Math.round((60 * logo.height) / logo.width) : 0;
   return (
     <header className="header">
-      <div className="logo" aria-hidden="true">
-        {logo ? <img src={logo.src} width={60} height={logoH} alt="" /> : <span className="logo__dot" />}
-      </div>
+      {/* Cover: a photo behind the logo and the name (change it in src/config.ts) */}
+      <div className="cover">
+        {cover.photo && (
+          <img
+            className="cover__photo"
+            src={cover.photo}
+            style={{ objectPosition: cover.focus }}
+            alt=""
+            fetchPriority="high"
+          />
+        )}
 
-      <div className="names">
-        <h1 lang="am" className="name-am">ቅዱስ ክሬቲቭ</h1>
-        <p className="name-en">KIDUS KRATIVE</p>
+        <div className="logo" aria-hidden="true">
+          {logo ? <img src={logo.src} width={60} height={logoH} alt="" /> : <span className="logo__dot" />}
+        </div>
+
+        <div className="names">
+          <h1 lang="am" className="name-am">ቅዱስ ክሬቲቭ</h1>
+          <p className="name-en">KIDUS CREATIVE</p>
+        </div>
       </div>
 
       <p className="place">

@@ -16,3 +16,12 @@ export const contacts = {
   // Instagram handle, with or without @. Becomes https://www.instagram.com/HANDLE
   instagram: 'kiduscreative1',
 };
+
+// Cover photo at the top of the page, behind the logo and the name.
+// To change it: put any photo path from public/media/photo here.
+// To remove it: use '' (empty) and the cover becomes plain black.
+export const cover = {
+  photo: '/media/photo/wedding-dsc09231-960.webp',
+  // Which part of the photo to show. '50% 0%' = top, '50% 50%' = middle, '50% 100%' = bottom.
+  focus: '50% 30%',
+};

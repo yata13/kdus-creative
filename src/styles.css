@@ -85,12 +85,63 @@ a {
 .header {
   max-width: 560px;
   margin: 0 auto;
-  padding: 36px 20px 8px;
+  padding: 0 20px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
   text-align: center;
+}
+
+/* Cover: a photo behind the logo and the name, darker at the bottom so the name stays easy to read */
+.cover {
+  position: relative;
+  isolation: isolate;
+  /* full width: touches the left, right and top of the screen */
+  width: 100vw;
+  align-self: center;
+  padding: calc(40px + env(safe-area-inset-top)) 16px 30px;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+@media (min-width: 700px) {
+  .cover {
+    padding: 72px 16px 56px;
+  }
+}
+.cover__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55) 75%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0.8) 100%);
+}
+.cover .logo {
+  box-shadow: 0 0 0 3px #ffffff, 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.cover .name-am {
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+.cover .name-en {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
 .logo {
@@ -690,11 +741,18 @@ a {
 .header > * {
   animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--start) both;
 }
-.header > :nth-child(1) { animation: pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--start) both; }
-.header > :nth-child(2) { animation-delay: calc(var(--start) + 0.1s); }
-.header > :nth-child(3) { animation-delay: calc(var(--start) + 0.2s); }
-.header > :nth-child(4) { animation-delay: calc(var(--start) + 0.28s); }
+.header > .cover { animation: fade-in 0.5s ease var(--start) both; }
+.header > :nth-child(2) { animation-delay: calc(var(--start) + 0.2s); }
+.header > :nth-child(3) { animation-delay: calc(var(--start) + 0.28s); }
 .header > .actions { animation: none; }
+/* Inside the cover: the photo slowly settles, the logo pops, the name rises */
+.cover__photo { animation: cover-zoom 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--start) both; }
+.cover .logo { animation: pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--start) both; }
+.cover .names { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--start) + 0.1s) both; }
+@keyframes cover-zoom {
+  from { transform: scale(1.12); }
+  to { transform: none; }
+}
 .action {
   animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
