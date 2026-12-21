@@ -100,6 +100,9 @@ a {
   /* full width: touches the left, right and top of the screen */
   width: 100vw;
   align-self: center;
+  /* tall, with the logo and name at the bottom, so the photo shows above them */
+  min-height: 460px;
+  justify-content: flex-end;
   padding: calc(40px + env(safe-area-inset-top)) 16px 30px;
   overflow: hidden;
   background: #0a0a0a;
@@ -109,9 +112,28 @@ a {
   align-items: center;
   gap: 14px;
 }
+/* Big screens: the photo stays its real size in the middle, and a soft blurred copy fills the sides */
 @media (min-width: 700px) {
   .cover {
-    padding: 72px 16px 56px;
+    min-height: 560px;
+    padding: 72px 16px 48px;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    z-index: -3;
+    background: var(--cover-photo) center / cover no-repeat;
+    filter: blur(36px) brightness(0.6);
+  }
+  .cover .cover__photo {
+    left: 0;
+    right: 0;
+    width: auto;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
   }
 }
 .cover__photo {
@@ -128,9 +150,14 @@ a {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55) 75%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0.8) 100%);
+  /* light at the top so the photo shows, dark at the bottom so the name is easy to read */
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.15) 35%,
+    rgba(0, 0, 0, 0.7) 72%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
 }
 .cover .logo {
   box-shadow: 0 0 0 3px #ffffff, 0 10px 28px rgba(0, 0, 0, 0.45);

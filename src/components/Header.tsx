@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cover } from '../config';
 import { logo } from '../data';
 import { ContactLink, links } from '../lib/contacts';
@@ -18,7 +18,10 @@ export function Header() {
   return (
     <header className="header">
       {/* Cover: a photo behind the logo and the name (change it in src/config.ts) */}
-      <div className="cover">
+      <div
+        className="cover"
+        style={cover.photo ? ({ '--cover-photo': `url("${cover.photo}")` } as CSSProperties) : undefined}
+      >
         {cover.photo && (
           <img
             className="cover__photo"
